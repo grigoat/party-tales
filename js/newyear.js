@@ -38,7 +38,7 @@
         x: Math.random() * w,
         y: initial ? Math.random() * h : -10,
         r: sparkle ? 1 + Math.random() * 1.6 : 1.2 + Math.random() * 2.4,
-        vy: 0.25 + Math.random() * 0.6,
+        vy: 0.6 + Math.random() * 1.3,
         vx: (Math.random() - 0.5) * 0.25,
         sway: Math.random() * Math.PI * 2,
         a: dark ? 0.35 + Math.random() * 0.5 : 0.25 + Math.random() * 0.35,
@@ -74,7 +74,7 @@
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
         if (step) {
-          f.sway += 0.012; f.tw += 0.05;
+          f.sway += 0.02; f.tw += 0.05;
           var dx = f.x - mx, dy = f.y - my, d2 = dx * dx + dy * dy;
           if (d2 < R * R && d2 > 1) {           // swirl away from the cursor
             var d = Math.sqrt(d2), force = (1 - d / R) * 1.6;
