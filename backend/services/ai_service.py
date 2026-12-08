@@ -53,12 +53,35 @@ def _load_knowledge() -> str:
 # Providers retire models (Groq dropped llama-3.3-70b-versatile in 2026), so when
 # the configured one is gone we switch to the first of these the key can use.
 FALLBACK_MODELS = (
-    'meta-llama/llama-4-maverick-17b-128e-instruct',
-    'moonshotai/kimi-k2-instruct',
     'openai/gpt-oss-120b',
+    'qwen/qwen3.8-27b',
+    'openai/gpt-oss-20b',
+    'moonshotai/kimi-k2-instruct',
+    'meta-llama/llama-4-maverick-17b-128e-instruct',
     'meta-llama/llama-4-scout-17b-16e-instruct',
     'llama-3.1-8b-instant',
 )
+# Model ids that are not chat models (speech, TTS, safety classifiers).
+_NOT_CHAT = ('whisper', 'orpheus', 'guard', 'safeguard', 'tts', 'allam')
+
+
+def _is_model_gone(err) -> bool:
+    """The provider says the model no longer exists / was retired."""
+    text = str(err).lower()
+    return (
+        getattr(err, 'status_code', None) == 404
+        or 'model_not_found' in text
+        or 'decommissioned' in text
+        or 'does not exist' in text
+    )
+
+
+def _completion_kwargs(model: str) -> dict:
+    """Reasoning models (gpt-oss) think before answering and that eats tokens:
+    keep the thinking short and leave room for the actual reply."""
+    if model.startswith('openai/gpt-oss'):
+        return {'max_tokens': MAX_REPLY_TOKENS + 600, 'reasoning_effort': 'low'}
+    return {'max_tokens': MAX_REPLY_TOKENS}
 _model = AI_MODEL
 
 
@@ -71,6 +94,10 @@ def _pick_fallback_model(client, dead):
     logger.info('AI models available: %s', sorted(available))
     for m in FALLBACK_MODELS:
         if m != dead and m in available:
+            return m
+    # None of the known ones left — take any chat model the key still has.
+    for m in sorted(available):
+        if m != dead and not any(x in m.lower() for x in _NOT_CHAT):
             return m
     return None
 
@@ -237,18 +264,18 @@ def generate_reply(session: dict, history: list) -> str | None:
     )
 
     global _model
-    for _ in range(2):
+    for _ in range(3):
         try:
             resp = client.chat.completions.create(
                 model=_model,
-                max_tokens=MAX_REPLY_TOKENS,
                 temperature=0.7,
+                **_completion_kwargs(_model),
                 messages=[{'role': 'system', 'content': system}] + messages,
             )
             break
         except Exception as e:
             logger.error('AI reply generation failed (%s): %s', _model, e)
-            if 'model_not_found' not in str(e) and 'decommissioned' not in str(e):
+            if not _is_model_gone(e):
                 return None
             fallback = _pick_fallback_model(client, _model)
             if not fallback:
