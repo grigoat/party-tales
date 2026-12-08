@@ -1,4 +1,6 @@
 import logging
+import os
+from datetime import datetime, timedelta
 
 import database
 from telegram.client import tg_send
@@ -12,6 +14,11 @@ logger = logging.getLogger(__name__)
 
 MAX_TEXT = 2000
 MAX_NAME = 100
+
+# A manager who joined a chat but then went quiet shouldn't silence the assistant
+# forever: if the conversation paused longer than this, the next visitor message
+# releases the manager and the assistant answers again.
+MANAGER_IDLE_MINUTES = int(os.environ.get('MANAGER_IDLE_MINUTES', '15') or 15)
 
 
 def _clean(value, limit):
@@ -50,6 +57,10 @@ def post_visitor_message(data):
         )
         session = database.get_chat_session(session_id)
 
+    if not is_new and session.get('manager_chat_id') and _conversation_idle(session):
+        _release_idle_manager(session)
+        session = database.get_chat_session(session_id)
+
     msg_id = database.add_chat_message(session_id, 'visitor', text)
 
     _notify_manager(session, text, is_new)
@@ -61,6 +72,33 @@ def post_visitor_message(data):
         _ai_reply(session_id)
 
     return {'ok': True, 'session_id': session_id, 'message_id': msg_id}, 201
+
+
+def _conversation_idle(session):
+    """True if nothing was said in the session for MANAGER_IDLE_MINUTES."""
+    last = session.get('last_activity') or ''
+    try:
+        last_dt = datetime.fromisoformat(last)
+    except ValueError:
+        return True
+    return datetime.utcnow() - last_dt > timedelta(minutes=MANAGER_IDLE_MINUTES)
+
+
+def _release_idle_manager(session):
+    """Unbind a manager who went quiet so the assistant picks the chat back up.
+    The manager keeps the chat open in the bot: if they write again, they are
+    bound back automatically (see post_manager_message)."""
+    session_id = session['id']
+    manager_chat_id = session.get('manager_chat_id')
+    database.clear_session_manager(session_id)
+    logger.info('Chat #%s: manager %s idle, assistant resumes', session_id, manager_chat_id)
+    if TOKEN and manager_chat_id:
+        tg_send(
+            manager_chat_id,
+            f'Гость #{session_id} написал после перерыва — пока отвечает ассистент. '
+            f'Напишите сюда, чтобы продолжить самой.',
+            reply_markup=chat_join_keyboard(session_id),
+        )
 
 
 def _ai_reply(session_id):
@@ -130,11 +168,15 @@ def _notify_manager(session, text, is_new):
         )
 
 
-def post_manager_message(session_id, text):
+def post_manager_message(session_id, text, manager_chat_id=None):
     """A manager typed a reply in Telegram while bound to this session."""
     session = database.get_chat_session(session_id)
     if not session:
         return None
+    # The manager was released after a pause (assistant took over) but is still
+    # writing into this chat — take it back so the assistant goes quiet again.
+    if manager_chat_id and not session.get('manager_chat_id'):
+        database.set_session_manager(session_id, manager_chat_id)
     msg_id = database.add_chat_message(session_id, 'manager', text[:MAX_TEXT])
     return msg_id
 

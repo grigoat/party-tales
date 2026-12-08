@@ -50,7 +50,7 @@ def handle_message(chat_id: int | str, text: str):
         active_sid = get_manager_active(chat_id)
         if active_sid:
             from services.chat_service import post_manager_message
-            if post_manager_message(active_sid, text):
+            if post_manager_message(active_sid, text, chat_id):
                 return
 
     cmd, args = parse_command(text)
