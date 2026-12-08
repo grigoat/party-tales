@@ -27,7 +27,14 @@ if not WEBHOOK_URL:
         WEBHOOK_URL = 'https://' + _railway_domain.replace('https://', '').replace('http://', '').rstrip('/')
 
 # Database
-DATABASE = os.environ.get('DATABASE_URL', '').replace('sqlite:///', str(BASE_DIR) + '/') or str(BASE_DIR / 'leads.db')
+# On Railway the persistent volume is mounted at RAILWAY_VOLUME_MOUNT_PATH
+# (/app/backend/data). Anything outside it lives in the container and is wiped on
+# every deploy — so without DATABASE_URL, keep the DB on the volume.
+_volume = os.environ.get('RAILWAY_VOLUME_MOUNT_PATH', '').rstrip('/')
+DATABASE = (
+    os.environ.get('DATABASE_URL', '').replace('sqlite:///', str(BASE_DIR) + '/')
+    or (_volume + '/leads.db' if _volume else str(BASE_DIR / 'leads.db'))
+)
 
 # API
 API_KEY = os.environ.get('API_KEY', '')
