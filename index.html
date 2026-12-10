@@ -32,7 +32,6 @@
   <script defer src="js/config.js"></script>
   <script defer src="js/i18n.js"></script>
   <script defer src="js/script.js"></script>
-  <script defer src="js/quick.js"></script>
   <script defer src="js/chat.js"></script>
   <script defer src="js/newyear.js"></script>
   <script type="application/ld+json">
@@ -87,7 +86,6 @@
     <li><a href="about.html" data-i18n="nav.about">Über uns</a></li>
     <li><a href="services.html" data-i18n="nav.services">Leistungen</a></li>
     <li><a href="gallery.html" data-i18n="nav.gallery">Galerie</a></li>
-    <li><a href="services.html#prices" data-i18n="nav.prices">Preise</a></li>
     <li><a href="contacts.html" class="btn btn-primary nav-contact-btn" data-i18n="nav.contact">Kontakt</a></li>
     <li class="lang-item">
       <select class="lang-select" id="langSelect">
@@ -124,9 +122,8 @@
     <p data-i18n="index.hero.desc">Switzerland's boutique studio for wonder-filled celebrations. From intimate family moments to grand corporate affairs.</p>
     <div class="hero-buttons">
       <a href="gallery.html?filter=newyear" class="btn btn-newyear magnetic" data-i18n="index.hero.btnNewYear">Neujahrs-Sets ansehen</a>
-      <a href="contacts.html" class="btn btn-primary magnetic" data-quick data-i18n="index.hero.btn1">Jetzt anfragen</a>
+      <a href="contacts.html" class="btn btn-primary magnetic" data-i18n="index.hero.btn1">Begin your celebration</a>
     </div>
-    <a href="#shop" class="hero-prices-link" data-i18n="index.hero.prices">Preise &amp; Kategorien ansehen</a>
   </div>
 </section>
 
@@ -137,74 +134,6 @@
     <li><strong data-i18n="index.facts.hours.title">Täglich 10–21 Uhr</strong><span data-i18n="index.facts.hours.desc">Montag bis Sonntag</span></li>
   </ul>
 </div>
-
-<section id="shop" class="shop-section">
-  <div class="container">
-    <div class="shop-head">
-      <div>
-        <div class="section-label" data-i18n="index.shop.label">Katalog &amp; Preise</div>
-        <h2 class="section-title" data-i18n="index.shop.title">Was m&ouml;chten Sie <span class="hero-emphasis">bestellen?</span></h2>
-        <p class="shop-desc" data-i18n="index.shop.desc">Tippen Sie auf eine Kategorie &mdash; dort sehen Sie Beispiele und Preise.</p>
-      </div>
-      <div class="shop-head-actions">
-        <a href="services.html#prices" class="btn btn-outline" data-i18n="index.shop.all">Alle Preise</a>
-        <a href="contacts.html" class="btn btn-primary" data-quick data-i18n="index.shop.quick">Schnell anfragen</a>
-      </div>
-    </div>
-    <ul class="shop-rail" role="list">
-      <li><a href="gallery.html?filter=newyear" class="shop-card">
-        <span class="shop-card-media"><img src="images/shop/newyear.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="shop-card-go" data-i18n="index.shop.view">Ansehen</span></span>
-        <span class="shop-card-name" data-i18n="gallery.filter.newyear">Neujahr</span>
-        <span class="shop-card-price is-note" data-i18n="index.shop.newyear">Neujahrskollektion</span>
-      </a></li>
-      <li><a href="gallery.html?filter=girls" class="shop-card">
-        <span class="shop-card-media"><img src="images/shop/girls.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="shop-card-go" data-i18n="index.shop.view">Ansehen</span></span>
-        <span class="shop-card-name" data-i18n="gallery.filter.girls">F&uuml;r M&auml;dchen</span>
-        <span class="shop-card-price" data-i18n="services.card5.price">150 CHF</span>
-      </a></li>
-      <li><a href="gallery.html?filter=boys" class="shop-card">
-        <span class="shop-card-media"><img src="images/shop/boys.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="shop-card-go" data-i18n="index.shop.view">Ansehen</span></span>
-        <span class="shop-card-name" data-i18n="gallery.filter.boys">F&uuml;r Jungen</span>
-        <span class="shop-card-price" data-i18n="services.card6.price">150 CHF</span>
-      </a></li>
-      <li><a href="gallery.html?filter=him" class="shop-card">
-        <span class="shop-card-media"><img src="images/shop/him.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="shop-card-go" data-i18n="index.shop.view">Ansehen</span></span>
-        <span class="shop-card-name" data-i18n="gallery.filter.him">F&uuml;r Herren</span>
-        <span class="shop-card-price" data-i18n="services.card2.price">150 CHF</span>
-      </a></li>
-      <li><a href="gallery.html?filter=teens" class="shop-card">
-        <span class="shop-card-media"><img src="images/shop/teens.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="shop-card-go" data-i18n="index.shop.view">Ansehen</span></span>
-        <span class="shop-card-name" data-i18n="gallery.filter.teens">F&uuml;r Jugendliche</span>
-        <span class="shop-card-price" data-i18n="services.card4.price">150 CHF</span>
-      </a></li>
-      <li><a href="gallery.html?filter=love" class="shop-card">
-        <span class="shop-card-media"><img src="images/shop/love.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="shop-card-go" data-i18n="index.shop.view">Ansehen</span></span>
-        <span class="shop-card-name" data-i18n="gallery.filter.love">Alles aus Liebe</span>
-        <span class="shop-card-price" data-i18n="services.card3.price">100 CHF</span>
-      </a></li>
-      <li><a href="gallery.html?filter=photozone" class="shop-card">
-        <span class="shop-card-media"><img src="images/shop/photozone.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="shop-card-go" data-i18n="index.shop.view">Ansehen</span></span>
-        <span class="shop-card-name" data-i18n="gallery.filter.photozone">Fotow&auml;nde &amp; B&ouml;gen</span>
-        <span class="shop-card-price" data-i18n="gallery.offer.photozone.price">ab 150 CHF</span>
-      </a></li>
-      <li><a href="gallery.html?filter=ceiling" class="shop-card">
-        <span class="shop-card-media"><img src="images/shop/ceiling.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="shop-card-go" data-i18n="index.shop.view">Ansehen</span></span>
-        <span class="shop-card-name" data-i18n="gallery.filter.ceiling">Deckenballons</span>
-        <span class="shop-card-price" data-i18n="services.card7.price">7 CHF / St&uuml;ck</span>
-      </a></li>
-      <li><a href="gallery.html?filter=surprisebox" class="shop-card">
-        <span class="shop-card-media"><img src="images/shop/surprisebox.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="shop-card-go" data-i18n="index.shop.view">Ansehen</span></span>
-        <span class="shop-card-name" data-i18n="gallery.filter.surprisebox">SurpriseBox</span>
-        <span class="shop-card-price" data-i18n="services.card1.price">155 CHF</span>
-      </a></li>
-      <li><a href="gallery.html?filter=kitty" class="shop-card">
-        <span class="shop-card-media"><img src="images/shop/kitty.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="shop-card-go" data-i18n="index.shop.view">Ansehen</span></span>
-        <span class="shop-card-name" data-i18n="gallery.filter.kitty">Kitty</span>
-        <span class="shop-card-price" data-i18n="services.card8.price">50 CHF</span>
-      </a></li>
-    </ul>
-  </div>
-</section>
 
 <section id="experience">
   <div class="container text-center">
@@ -472,7 +401,7 @@
     <h2 class="cta-final-title reveal" data-i18n="index.cta.title">Ready to create <span class="hero-emphasis">something unforgettable?</span></h2>
     <p class="cta-final-desc reveal" data-i18n="index.cta.desc">Describe your vision. We'll bring it to life with Swiss precision and creative passion.</p>
     <div class="cta-final-buttons reveal">
-      <a href="contacts.html" class="btn btn-primary btn-lg magnetic" data-quick data-i18n="index.cta.btn1">Anfrage senden</a>
+      <a href="contacts.html" class="btn btn-primary btn-lg magnetic" data-i18n="index.cta.btn1">Start your journey</a>
       <a href="https://wa.me/message/LN7LBQU5QT4QI1" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg magnetic" data-i18n="index.cta.btn2">Message us on WhatsApp</a>
     </div>
   </div>
