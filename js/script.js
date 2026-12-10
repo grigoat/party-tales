@@ -752,22 +752,28 @@ document.addEventListener('DOMContentLoaded', function() {
       var W = galleryGrid.clientWidth;
       if (!W) return;
       var cw = (W - gap * (cols - 1)) / cols;
-      var heights = [];
-      for (var c = 0; c < cols; c++) heights.push(0);
       galleryGrid.classList.add('is-rows');
+      var visible = [];
       galleryGrid.querySelectorAll('.gallery-item').forEach(function(item) {
-        if (item.classList.contains('hidden')) return;
-        var ar = parseFloat(item.getAttribute('data-ar')) || 0.75;
-        var h = Math.round(cw / ar);
-        var col = 0;
-        for (var k = 1; k < cols; k++) if (heights[k] < heights[col] - 1) col = k;
-        item.style.width = cw + 'px';
-        item.style.height = h + 'px';
-        item.style.left = (col * (cw + gap)) + 'px';
-        item.style.top = heights[col] + 'px';
-        heights[col] += h + gap;
+        if (!item.classList.contains('hidden')) visible.push(item);
       });
-      galleryGrid.style.height = Math.max(0, Math.max.apply(null, heights) - gap) + 'px';
+      // Все клетки 3:4 (почти все фото такие, остальные чуть обрезаются
+      // object-fit: cover) — ряды ровные. Неполный последний ряд и категории,
+      // где фото меньше, чем столбцов, ставим по центру — без пустой дыры.
+      var ch = Math.round(cw / 0.75);
+      var tail = visible.length % cols;
+      var mainCount = visible.length - tail;
+      var rows = Math.ceil(visible.length / cols);
+      visible.forEach(function(item, i) {
+        var row = Math.floor(i / cols), col = i % cols;
+        var offset = i >= mainCount ? (cols - tail) * (cw + gap) / 2 : 0;
+        item.style.width = cw + 'px';
+        item.style.height = ch + 'px';
+        item.style.left = (offset + col * (cw + gap)) + 'px';
+        item.style.top = (row * (ch + gap)) + 'px';
+      });
+      var bottom = rows * (ch + gap);
+      galleryGrid.style.height = Math.max(0, bottom - gap) + 'px';
     }
     var galleryLayoutRaf = 0;
     function scheduleGalleryLayout() {
