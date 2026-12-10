@@ -86,6 +86,19 @@
       <button class="filter-btn" data-filter="surprisebox" data-i18n="gallery.filter.surprisebox">SurpriseBox</button>
       <button class="filter-btn" data-filter="kitty" data-i18n="gallery.filter.kitty">Kitty</button>
     </div>
+    <div class="gallery-offer" id="galleryOffer" hidden>
+      <div class="gallery-offer-text">
+        <h2 class="gallery-offer-title" id="galleryOfferTitle"></h2>
+        <p class="gallery-offer-desc" id="galleryOfferDesc"></p>
+      </div>
+      <div class="gallery-offer-side">
+        <div class="gallery-offer-price" id="galleryOfferPriceWrap"><span class="gallery-offer-price-label" data-i18n="gallery.offer.price">Preis</span> <b id="galleryOfferPrice"></b></div>
+        <div class="gallery-offer-actions">
+          <a href="contacts.html" class="btn btn-primary" id="galleryOfferOrder" data-i18n="gallery.offer.order">Bestellen</a>
+          <a href="services.html#prices" class="btn btn-outline" data-i18n="gallery.offer.prices">Alle Preise</a>
+        </div>
+      </div>
+    </div>
     <div class="gallery-grid" id="galleryGrid"></div>
   </div>
 </section>
@@ -98,6 +111,7 @@
   <img class="lightbox-content" id="lightboxImg" alt="Foto" data-i18n-aria="gallery.img.alt">
   <video class="lightbox-video" id="lightboxVideo" controls playsinline preload="metadata"></video>
   <div class="lightbox-caption" id="lightboxCaption"></div>
+  <a href="contacts.html" class="btn btn-primary lightbox-want" id="lightboxWant" data-i18n="lightbox.want">So eine m&ouml;chte ich</a>
 </div>
 
 <section class="text-center" style="padding:3rem 1.5rem">

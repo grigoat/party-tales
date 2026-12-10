@@ -60,6 +60,11 @@ document.addEventListener('DOMContentLoaded', function() {
       lightboxImg.src = img.src;
       lightboxImg.alt = img.alt || 'Foto';
       lightboxCaption.textContent = img.alt || 'Foto';
+      var want = document.getElementById('lightboxWant');
+      if (want) {
+        var photoFile = (img.getAttribute('src') || '').split('/').pop();
+        want.href = 'contacts.html?photo=' + encodeURIComponent(photoFile);
+      }
     }
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -336,159 +341,99 @@ document.addEventListener('DOMContentLoaded', function() {
   'IMG_R_0034.webp': 'boys photozone'
   };
   var galleryFiles = [
+  // Порядок (10.12.2026): Новый год → фотозоны и арки → композиции.
+  // Повторы одной композиции с другого ракурса убраны из показа (файлы лежат в images/gallery).
   'ny-ba15b865-f12d-46cc-a1fe-ffc3fbe46173.webp',
   'ny-img_4770.webp',
   'ny-img_5360.webp',
   'ny-img_5843.webp',
   'ny-img_5859.webp',
   'ny-img_7339.webp',
-  'ny-img_7346.webp',
   'ny-img_7357.webp',
-  'ny-img_7364.webp',
   'ny-img_7387.webp',
   'ny-img_7392.webp',
   'ny-img_7487.webp',
   'ny-img_7492.webp',
-  'ny-img_7512.webp',
   'ny-img_7542.webp',
   'ny-img_7585.webp',
   'ny-img_7590.webp',
-  'ny-img_7616.webp',
-  'ny-img_7662.webp',
   'ny-img_7678.webp',
   'ny-img_7801.webp',
-  'ny-img_7822.webp',
   'ny-img_7832.webp',
   'ny-img_7942.webp',
   'ny-img_7955.webp',
-  'ny-img_7972.webp',
-  'ny-img_7994.webp',
   'ny-img_8011.webp',
   'ny-img_8026.webp',
   'ny-img_8034.webp',
   'ny-img_8197.webp',
-  'ny-img_8208.webp',
+  'image.webp',
+  'IMG_4208.webp',
+  'IMG_7201.webp',
+  'IMG_7225.webp',
+  'F8E883ED-8304-4847-9F56-2C8AA7F38F78.webp',
+  'F3895621-0E25-4DA6-971E-6A272D76543B.webp',
+  'B68A2450-01A9-4BE2-84A4-94FAB323571F.webp',
+  'B4A38432-2F7E-4DF6-AC0F-5E7D8EE4E209.webp',
+  'A615A628-87E2-4DB3-8695-D671143AAB5B.webp',
+  '8AD140B4-3256-4A54-BA15-81B4DC048BAF.webp',
+  'IMG_0312.webp',
+  'IMG_1255.webp',
+  'IMG_R_0034.webp',
   'fz-20260605_231713.webp',
   'fz-20260619_230811.webp',
   'fz-20260606_184226.webp',
   '0523BDD4-D1CF-4375-8A27-1834ED5CAF10.webp',
   '0744315C-D24A-4CD5-A0E8-C6AB50BDE2DF.webp',
   '0E76160B-8854-42E9-8C8C-C932ED7D3C13.webp',
-  '0EBCCFE4-A374-4A86-A12B-D27AB0D7AB25.webp',
   '0EEFBED7-9C4C-42AD-9929-FBDDA1B4E922.webp',
   '10683988-A7C2-4015-8159-FF938A2B340D.webp',
-  '16BAD5C4-CE91-4D71-A394-E6C71FB17CD6.webp',
-  '1D000A45-A36B-4782-B98B-05DE6AFB8DE3.webp',
-  '1E27F947-3ACE-4AED-95F1-0F79F644C986.webp',
-  '1E3726E7-10B3-4F9C-9257-937441014F1A.webp',
-  '208F1AD7-58E0-49C3-B35F-AF49FC3F0CDE.webp',
   '21465F3E-B8DF-4ACA-A46F-EF060191EE85.webp',
   '24863E95-84B8-40DA-A0A6-3CB066178DD8.webp',
-  '282E51EC-F8E9-4A37-BCF6-3132C52C6751.webp',
-  '29FA9E86-1BCF-4735-BF99-2AA5FFF63101.webp',
-  '2B52658A-34D4-4417-A05D-F83E408AB928.webp',
   '2B6D9516-8D01-4752-9111-9462F5E79D5D.webp',
   '2FFB3D60-CBD3-4BD8-A61B-E8768BE4FED2.webp',
   '30A56E4A-C85C-45FA-87DD-B559A675CD9E.webp',
-  '33C3260E-B226-4CBF-9FB0-89D8FF178DD2.webp',
+  'BAB84F60-816B-46D0-A686-C20F111D2EAD.webp',
   '34CBEE1B-8ED4-42F2-A0E9-E3FFAF9B80DA.webp',
   '37E8A320-6067-4E0C-AFF3-595C9450B5E0.webp',
-  '3821E836-1B0D-4E1F-9D6D-063025C4A66A.webp',
-  '399CCB98-0581-49EB-A7DD-A7FE165723B1.webp',
-  '39C517C5-6E19-43AA-8E4D-E81EDE40F6C8.webp',
-  '3A39B971-451C-4384-9353-C0F2F0AC7C7B.webp',
-  '3D4F81B9-B847-4A72-BE04-AD67736F24F6.webp',
-  '3DDE2D6F-5FA3-43C8-91D0-27C34C5CDA67.webp',
   '40AC94F3-CAD7-426E-BA70-4D1D0B722816.webp',
   '415713E8-4066-408C-8EC5-8E84C971979F.webp',
-  '432B792D-F136-40C8-8BEB-1EBD7789CD54.webp',
   '44E7BF22-6F3B-4A30-BA4B-FD6E3C157391.webp',
   '470600E3-4507-4559-95A7-33D06D4F678B.webp',
-  '49078041-1180-4016-A797-9E0214568883.webp',
   '4ABFCC78-00B7-41CB-9252-FF730B000661.webp',
   '4DFA88B4-C603-4602-AD60-60E44F8973F1.webp',
   '5128310E-B59A-4B19-BEB9-3244302D5484.webp',
-  '57B7DF0F-2E0E-4CCE-B98B-23BA73EDBCBA.webp',
   '62BF8D5F-8ED9-43F7-8129-024B8521CE21.webp',
   '6585A8CF-33E7-4921-BE9D-0DFBF36226AB.webp',
-  '66152DB4-1C74-44A0-87D7-0CC4A5BC44F8.webp',
   '66E98D96-3E08-4E61-8BA2-1D0DA3902FA2.webp',
-  '6789E071-B745-451E-A49F-99DDE287E6AB.webp',
-  '68C9400B-36B8-43DF-91A3-E641E7B0F204.webp',
-  '705A64C3-5D03-47EE-A85D-0C0FFEB8A57B.webp',
-  '70B3D870-844F-41C9-A46D-CF9E30828E13.webp',
   '72C46CE7-649C-4CEB-8B3D-CEFA354FEF2F.webp',
   '731DF57B-C138-49B3-8BAD-0132EEA9AB9B.webp',
-  '73758C5E-6743-4ADB-ABC0-314E4A79272B.webp',
-  '747EFCA5-6C42-48E5-9FBE-13A7CEA9B9F6.webp',
-  '777D44CF-EA4C-4150-85C1-71B348DB9047.webp',
-  '78FEB6E2-9B9E-492D-9AEF-184E808A633D.webp',
-  '7A45C820-B917-499E-B508-0C30F75B5BDA.webp',
-  '7A592DEC-ADCB-4D9E-92CF-418A17C63396.webp',
   '7AF28D08-2EA4-4C12-9197-EC1882526869.webp',
   '7D6B9EF6-0430-4858-AD99-F813E4EFAFEB.webp',
-  '7FA6641E-D8BC-4EED-A4DB-5ED5B55386EE.webp',
-  '816E6CD6-116E-45EF-ACBC-549943122F11.webp',
   '8424640A-0452-49B0-8FDF-0C0DF825D766.webp',
   '8502B469-B1E0-4812-8EA2-1048C6B90876.webp',
   '870D9268-FDAD-4A6A-81DB-657438266334.webp',
   '87111272-3F8D-4E5C-B2C3-66C3C9529206.webp',
   '87ABDD10-B02F-4A47-8A7D-143C88016055.webp',
   '89FCB87D-D0E9-4531-A725-0AE88F4D2B57.webp',
-  '8AD140B4-3256-4A54-BA15-81B4DC048BAF.webp',
-  '8DC9E238-B8C1-45CC-A7E3-7BBB0B9B421E.webp',
   '9080B576-6EDF-45E9-833B-AE65672CE867.webp',
-  '943A21B1-75DF-43C1-88F2-DDC317DD98A4.webp',
   '9583779D-08C4-439A-9895-2E4E7C3F4118.webp',
   '95C17BB3-C25A-48C9-8308-520407A81C8E.webp',
   '96DC5D75-13BE-41C2-AFE0-7154F55A189D.webp',
   '9AC9DEEB-DEB5-4657-8600-870814BD5532.webp',
-  '9AEC9186-6A3D-42C7-B9E9-BD9A4FC474A2.webp',
-  '9C72CDCE-7539-4146-8CF4-78E1D57C8BB7.webp',
-  'A1E09A60-71C6-41E3-A140-185DB389ECAB.webp',
-  'A48F492F-05CF-41C9-857F-A4F6E4CF2900.webp',
-  'A615A628-87E2-4DB3-8695-D671143AAB5B.webp',
-  'A9F4A531-555F-4F3C-B7FD-A138D7A3E68A.webp',
-  'ADB9946F-4C64-4E07-9412-BB7D6F5DF771.webp',
-  'AFF24DCE-0F03-4787-A994-8B2909493E46.webp',
   'B3C6BD75-EE64-43B5-B47B-573CA52F2DC5.webp',
-  'B4050052-25B0-4C39-9F7A-0363BE33FF80.webp',
-  'B4A38432-2F7E-4DF6-AC0F-5E7D8EE4E209.webp',
   'B653CCC5-03EB-4C3A-87F9-A67C078B5305.webp',
-  'B68A2450-01A9-4BE2-84A4-94FAB323571F.webp',
-  'BA38C595-CE4F-413D-8932-31DA5374A8DD.webp',
   'BA7016B8-221D-4EE4-A591-D195F5D27371.webp',
-  'BAB84F60-816B-46D0-A686-C20F111D2EAD.webp',
   'BAE95F70-8C93-4258-878B-C8F1072EE61A.webp',
   'BED69D2C-0886-40BA-9922-6C0B8BB0BB2A.webp',
   'C0B278E7-363B-44C8-956B-7AFA8D83C92E.webp',
-  'C371B279-0A54-408A-887C-77001683EFEF.webp',
-  'C6C0A571-CFCB-4AAF-9BC7-7CD64BE93D85.webp',
   'CCB0EAAB-ED03-4DB0-8F00-5DF015C4227A.webp',
   'CD11B737-A774-4BF8-B0BD-EB017CB846B6.webp',
   'CD81C696-3876-433E-8079-5D06ED8D79B2.webp',
-  'D636A909-CC68-47D1-8738-F9C546E9331A.webp',
-  'D7995E94-06DA-45F9-A185-7EAD31B79211.webp',
-  'D7B796D5-00BA-42FF-B7A5-FD1C754F8E2B.webp',
   'D93468E2-1A8E-4907-B931-0C3B923B2F4C.webp',
   'D9EEE7A0-3F9D-41A5-AB81-672435C00B2D.webp',
   'DBD3F050-36EE-4238-953F-3D503D05ABB0.webp',
-  'DC905D7D-0149-401D-88DA-99CC86DF9C02.webp',
-  'E2C2E93C-4D46-47DA-98C9-DFA993BF509A.webp',
   'EFA518AA-681F-483B-A183-DE89DAF6C0F6.webp',
-  'F22A27C0-1D33-457A-8E37-F50C8212BA99.webp',
-  'F30CD089-7B50-4246-9365-C4E786A420DE.webp',
-  'F3895621-0E25-4DA6-971E-6A272D76543B.webp',
-  'F8E883ED-8304-4847-9F56-2C8AA7F38F78.webp',
-  'F909B614-1094-45E2-BD5E-5B2205C28EBC.webp',
-  'FBB21DED-0E2C-4C5A-8558-4FFD599010D2.webp',
-  'image.webp',
-  'IMG_0312.webp',
-  'IMG_1255.webp',
-  'IMG_4208.webp',
-  'IMG_7201.webp',
-  'IMG_7225.webp',
-  'IMG_R_0034.webp'
+  'F909B614-1094-45E2-BD5E-5B2205C28EBC.webp'
   ];
   // Общий список роликов: фон хиро на главной (в галерее с 11.2026 только фото).
   // update-videos.sh регенерирует его по содержимому images/videos/.
@@ -860,6 +805,44 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Фильтр галереи: у фото может быть несколько категорий через пробел.
   // Карточки услуг ведут сюда как gallery.html?filter=boys
+  // Плашка над фото выбранной категории: название, цена, «Заказать» (10.12.2026,
+  // просьба клиентки: человек хочет посмотреть варианты и цену, не связываясь).
+  // Цены и описания берутся из карточек услуг (services.cardN.*).
+  var galleryOfferMap = {
+    surprisebox: { price: 'services.card1.price', desc: 'services.card1.desc' },
+    him:         { price: 'services.card2.price', desc: 'services.card2.desc' },
+    love:        { price: 'services.card3.price', desc: 'services.card3.desc' },
+    teens:       { price: 'services.card4.price', desc: 'services.card4.desc' },
+    girls:       { price: 'services.card5.price', desc: 'services.card5.desc' },
+    boys:        { price: 'services.card6.price', desc: 'services.card6.desc' },
+    ceiling:     { price: 'services.card7.price', desc: 'services.card7.desc' },
+    kitty:       { price: 'services.card8.price', desc: 'services.card8.desc' },
+    photozone:   { price: 'gallery.offer.photozone.price', desc: 'gallery.offer.photozone.desc' },
+    newyear:     { price: null, desc: 'gallery.offer.newyear.desc' }
+  };
+  function updateGalleryOffer(filter) {
+    var box = document.getElementById('galleryOffer');
+    if (!box) return;
+    var conf = galleryOfferMap[filter];
+    if (!conf) { box.hidden = true; return; }
+    var dict = (typeof translations !== 'undefined' && translations[currentLang]) || {};
+    var setKey = function(id, key) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (!key) { el.removeAttribute('data-i18n'); el.innerHTML = ''; return; }
+      el.setAttribute('data-i18n', key);
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    };
+    setKey('galleryOfferTitle', 'gallery.filter.' + filter);
+    setKey('galleryOfferDesc', conf.desc);
+    setKey('galleryOfferPrice', conf.price);
+    var priceWrap = document.getElementById('galleryOfferPriceWrap');
+    if (priceWrap) priceWrap.hidden = !conf.price;
+    var order = document.getElementById('galleryOfferOrder');
+    if (order) order.href = 'contacts.html?cat=' + encodeURIComponent(filter);
+    box.hidden = false;
+  }
+
   function applyGalleryFilter(filter) {
     if (!galleryGrid || !galleryFilters) return;
     var btn = galleryFilters.querySelector('.filter-btn[data-filter="' + filter + '"]');
@@ -870,6 +853,7 @@ document.addEventListener('DOMContentLoaded', function() {
       var cats = (item.getAttribute('data-category') || '').split(' ');
       item.classList.toggle('hidden', !(filter === 'all' || cats.indexOf(filter) !== -1));
     });
+    updateGalleryOffer(filter);
     if (typeof scheduleGalleryLayout === 'function') scheduleGalleryLayout();
   }
 
@@ -1532,6 +1516,19 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     })();
     var commentInput = document.getElementById('formComment');
+    (function prefillFromGallery() {
+      if (!commentInput || commentInput.value) return;
+      var q;
+      try { q = new URLSearchParams(window.location.search); } catch (e) { return; }
+      var photo = q.get('photo'), cat = q.get('cat');
+      var dict = (typeof translations !== 'undefined' && translations[currentLang]) || {};
+      var plain = function(html) { var d = document.createElement('div'); d.innerHTML = html || ''; return d.textContent; };
+      if (photo && /^[\w.-]+\.webp$/.test(photo)) {
+        commentInput.value = plain(dict['contacts.prefill']) + '\n' + location.origin + '/images/gallery/' + photo + '\n';
+      } else if (cat && dict['gallery.filter.' + cat]) {
+        commentInput.value = plain(dict['gallery.filter.' + cat]) + ': ';
+      }
+    })();
     var dateInput = document.getElementById('formDate');
     var nameError = document.getElementById('nameError');
     var phoneError = document.getElementById('phoneError');
