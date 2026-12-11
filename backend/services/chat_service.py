@@ -7,7 +7,7 @@ from telegram.client import tg_send
 from telegram.messages import (
     format_chat_notification, chat_join_keyboard, escape, EMOJI_PERSON,
 )
-from config import CHAT_ID, TOKEN
+from config import CHAT_ID, CHAT_IDS, TOKEN
 from services import ai_service
 
 logger = logging.getLogger(__name__)
@@ -127,12 +127,13 @@ def _ai_reply(session_id):
     for chunk in ai_service.split_reply(reply):
         database.add_chat_message(session_id, 'manager', chunk)
     # Keep the managers' group in the loop so a human can take over with context.
-    if TOKEN and CHAT_ID:
-        tg_send(
-            CHAT_ID,
-            f'{EMOJI_PERSON} <i>Авто-ответ гостю #{session_id}:</i> {escape(reply)}',
-            reply_markup=chat_join_keyboard(session_id),
-        )
+    if TOKEN and CHAT_IDS:
+        for cid in CHAT_IDS:
+            tg_send(
+                cid,
+                f'{EMOJI_PERSON} <i>Авто-ответ гостю #{session_id}:</i> {escape(reply)}',
+                reply_markup=chat_join_keyboard(session_id),
+            )
 
 
 def _notify_manager(session, text, is_new):
@@ -152,7 +153,11 @@ def _notify_manager(session, text, is_new):
     if is_new:
         # First message of a brand-new session — send the joinable card.
         notif = format_chat_notification(session, text)
-        resp = tg_send(CHAT_ID, notif, reply_markup=chat_join_keyboard(session_id))
+        resp = None
+        for cid in CHAT_IDS:
+            r = tg_send(cid, notif, reply_markup=chat_join_keyboard(session_id))
+            if resp is None:
+                resp = r
         try:
             mid = resp['result']['message_id'] if resp and resp.get('ok') else None
         except (KeyError, TypeError):
@@ -161,11 +166,12 @@ def _notify_manager(session, text, is_new):
             database.set_session_tg_message(session_id, mid)
     else:
         # Ongoing session, nobody joined yet — keep the manager updated.
-        tg_send(
-            CHAT_ID,
-            f'{EMOJI_PERSON} <b>Гость #{session_id}:</b> {escape(text)}',
-            reply_markup=chat_join_keyboard(session_id),
-        )
+        for cid in CHAT_IDS:
+            tg_send(
+                cid,
+                f'{EMOJI_PERSON} <b>Гость #{session_id}:</b> {escape(text)}',
+                reply_markup=chat_join_keyboard(session_id),
+            )
 
 
 def post_manager_message(session_id, text, manager_chat_id=None):

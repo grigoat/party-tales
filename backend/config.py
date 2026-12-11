@@ -1,4 +1,5 @@
 import os
+import re
 from pathlib import Path
 
 try:
@@ -11,7 +12,9 @@ BASE_DIR = Path(__file__).resolve().parent
 
 # Telegram
 TOKEN = os.environ.get('TG_BOT_TOKEN') or ''
-CHAT_ID = os.environ.get('TG_CHAT_ID') or ''
+# One or several recipients, separated by commas/spaces: TG_CHAT_ID=111,222
+CHAT_IDS = [c for c in re.split(r'[\s,;]+', os.environ.get('TG_CHAT_ID') or '') if c]
+CHAT_ID = CHAT_IDS[0] if CHAT_IDS else ''
 TG_SECRET_TOKEN = os.environ.get('TG_SECRET_TOKEN') or ''
 
 # Server

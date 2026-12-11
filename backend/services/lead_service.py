@@ -3,7 +3,7 @@ import logging
 import database
 from telegram.client import tg_send
 from telegram.messages import format_lead, format_review_card
-from config import CHAT_ID, TOKEN
+from config import CHAT_ID, CHAT_IDS, TOKEN
 
 logger = logging.getLogger(__name__)
 
@@ -81,7 +81,9 @@ def notify_managers(lead_id: int):
 
     if lead.get('event_type') == 'Review':
         text, reply_markup = format_review_card(lead)
-        tg_send(CHAT_ID, text, reply_markup=reply_markup)
+        for cid in CHAT_IDS:
+            tg_send(cid, text, reply_markup=reply_markup)
     else:
         text = format_lead(lead)
-        tg_send(CHAT_ID, text)
+        for cid in CHAT_IDS:
+            tg_send(cid, text)

@@ -2,12 +2,25 @@ import logging
 
 from flask import Blueprint, request, jsonify
 
-from telegram.client import verify_webhook, answer_callback
+from html import escape
+
+from config import CHAT_ID, CHAT_IDS
+from telegram.client import verify_webhook, answer_callback, tg_send
 from telegram.handlers import handle_message, handle_callback
 
 logger = logging.getLogger(__name__)
 
 webhook_bp = Blueprint('webhook', __name__)
+
+
+def _report_stranger(chat, text):
+    cid = chat.get('id')
+    name = ' '.join(x for x in (chat.get('first_name'), chat.get('last_name')) if x) or chat.get('title') or '?'
+    user = chat.get('username')
+    who = escape(name) + (f' (@{escape(user)})' if user else '')
+    logger.info('message from unknown chat %s: %s', cid, name)
+    tg_send(cid, f'Это служебный бот PARTY TALES.\nВаш ID: <code>{cid}</code>\nПередайте его администратору, чтобы получать заявки.')
+    tg_send(CHAT_ID, f'Боту написал новый человек: <b>{who}</b>\nID: <code>{cid}</code>\nСообщение: {escape(text or "-")}')
 
 
 @webhook_bp.route('/telegram-webhook', methods=['POST'])
@@ -18,6 +31,18 @@ def telegram_webhook():
     update = request.get_json(silent=True) or {}
     message = update.get('message') or {}
     callback_query = update.get('callback_query') or {}
+
+    # Only the managers listed in TG_CHAT_ID may use the bot. Anyone else gets
+    # their ID back, and the owner is told who knocked (to add a new manager:
+    # append that ID to TG_CHAT_ID on Railway).
+    sender_chat = (callback_query.get('message') or {}).get('chat') or message.get('chat') or {}
+    sender_id = sender_chat.get('id')
+    if CHAT_IDS and sender_id and str(sender_id) not in CHAT_IDS:
+        try:
+            _report_stranger(sender_chat, message.get('text', ''))
+        except Exception as e:
+            logger.exception('stranger report error: %s', e)
+        return 'ok', 200
 
     if callback_query:
         cq_id = callback_query.get('id', '')
